@@ -60,7 +60,16 @@ In these project we implement both schedulers, Superloop and EDF\footnote{More p
 
 
 \subsection{Related works}
-The comparison of scheduling algorithms is a common research topic in real-time systems. For example, Short~\cite{Short2010NonPreemptiveEDF} investigates whether non-preemptive EDF (npEDF) can be an efficient alternative to traditional cyclic schedulers in resource-constrained embedded systems. The author examines several common arguments against npEDF and compares its scheduling overhead with that of the Time-Triggered Cooperative (TTC) scheduler on a 72 MHz ARM7-TDMI microcontroller.
+\label{sec:related_works}
+
+The performance evaluation of existing real-time schedulers is an open research problem for embedded systems. Thus, in Table~\ref{tab:related_works} we briefly overview related works.
+
+We first notice that there were several works aiming at sorting out various misconceptions about the classical EDF scheduler~(refs). In particular they demonstrated that the classical EDF and its modifications are underestimated from the performance perspective towards simpler cyclic-based schedulers, such as TTC (Time-Triggered Cooperative).
+
+Short~\cite{Short2010NonPreemptiveEDF} evaluated the implementation complexity and the performance overheads of a non-preemptive version for EDF.
+
+%investigates whether non-preemptive EDF (npEDF) can be an efficient alternative to traditional cyclic schedulers in resource-constrained embedded systems.
+The author examines several common arguments against npEDF and compares its scheduling overhead with that of the Time-Triggered Cooperative (TTC) scheduler on a 72 MHz ARM7-TDMI microcontroller.
 
 The main differences between the two schedulers are related to task activation and task dispatching:
 \begin{itemize}
