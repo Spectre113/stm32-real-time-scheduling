@@ -61,14 +61,16 @@ In these project we implement both schedulers, Superloop and EDF\footnote{More p
 
 \subsection{Related works}
 \label{sec:related_works}
+\todo{From comparison to non popularity of EDF?}
 
-The performance evaluation of existing real-time schedulers is an open research problem for embedded systems. Thus, in Table~\ref{tab:related_works} we briefly overview related works.
+% The performance evaluation of existing real-time schedulers is an open research problem for embedded systems. Thus, in Table~\ref{tab:related_works} we briefly overview related works.
+
 
 We first notice that there were several works aiming at sorting out various misconceptions about the classical EDF scheduler~(refs). In particular they demonstrated that the classical EDF and its modifications are underestimated from the performance perspective towards simpler cyclic-based schedulers, such as TTC (Time-Triggered Cooperative).
 
 Short~\cite{Short2010NonPreemptiveEDF} investigated why traditional cyclic schedulers are more popular than non-preemptive EDF (npEDF). This was despite theoretical results showing that npEDF is a viable choice for resource-constrained real-time embedded systems. The author suggested that this may be due to several misconceptions regarding the optimality, analysis complexity, robustness, timer rollover, and scheduling overhead of npEDF. 
 
-The author examined these misconceptions and showed that they were either unjustified or could be valid to all non-preemptive schedulers. Despite these findings... \todo{statistics about EDF usage}
+The author examined these misconceptions and showed that they were either unjustified or could be valid to all non-preemptive schedulers. Despite these findings and results... \todo{statistics about EDF usage}
 
 
 %\begin{itemize}
