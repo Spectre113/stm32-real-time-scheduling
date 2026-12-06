@@ -66,106 +66,22 @@ The performance evaluation of existing real-time schedulers is an open research 
 
 We first notice that there were several works aiming at sorting out various misconceptions about the classical EDF scheduler~(refs). In particular they demonstrated that the classical EDF and its modifications are underestimated from the performance perspective towards simpler cyclic-based schedulers, such as TTC (Time-Triggered Cooperative).
 
-Short~\cite{Short2010NonPreemptiveEDF} evaluated the implementation complexity and the performance overheads of a non-preemptive version for EDF.
+Short~\cite{Short2010NonPreemptiveEDF} investigated why traditional cyclic schedulers are more popular than non-preemptive EDF (npEDF). This was despite theoretical results showing that npEDF is a viable choice for resource-constrained real-time embedded systems. The author suggested that this may be due to several misconceptions regarding the optimality, analysis complexity, robustness, timer rollover, and scheduling overhead of npEDF. 
 
-%investigates whether non-preemptive EDF (npEDF) can be an efficient alternative to traditional cyclic schedulers in resource-constrained embedded systems.
-The author examines several common arguments against npEDF and compares its scheduling overhead with that of the Time-Triggered Cooperative (TTC) scheduler on a 72 MHz ARM7-TDMI microcontroller.
+The author examined these misconceptions and showed that they were either unjustified or could be valid to all non-preemptive schedulers. Despite these findings... \todo{statistics about EDF usage}
 
-The main differences between the two schedulers are related to task activation and task dispatching:
-\begin{itemize}
-	\item \textbf{TTC:} A hardware timer generates interrupts at regular time intervals. In a typical implementation, the interrupt handler updates the ready flags of the tasks. The main execution loop checks these flags in a fixed order and executes each ready task to completion.
-	\item \textbf{npEDF:} Instead of generating interrupts at regular time intervals, the implementation considered by Short uses a timer programmed to generate an interrupt at the next task activation when no tasks are ready. Among the ready tasks, the scheduler selects the one with the earliest absolute deadline and executes it to completion.
-\end{itemize}
 
-Both schedulers execute tasks without preemption. The experimental results show that npEDF has significantly lower scheduling overhead than TTC. Based on these results, Short concludes that npEDF should be considered the algorithm of choice for resource-constrained real-time embedded systems.
+%\begin{itemize}
+%	\item \textbf{Optimality.} npEDF is considered a suboptimal scheduling algorithm. However, it is optimal among non-idling non-preemptive schedulers. For periodic tasks, a scheduler that uses inserted idle time cannot be efficiently implemented unless P = NP.
+%	\item \textbf{Feasibility test.} npEDF is considered difficult to analyze. However, the author presents an existing feasibility test that accounts for worst-case priority inversions.
+%	\item \textbf{Robustness.} A reduction in task execution times is believed to lead to deadline misses. However, if the task set satisfies the feasibility test, it remains feasible under reduced execution times.
+%	\item \textbf{Timer rollover.} Timer overflow may lead to incorrect deadline comparisons. However, this problem can be addressed using the Implicit Circular Timer Overflow Handler (ICTOH).
+%	\item \textbf{Scheduling overhead.} npEDF is believed to introduce higher scheduling overhead than traditional cyclic schedulers. However, the author demonstrates that npEDF can reduce both the number of scheduling events and the overhead per event compared to TTC.
+%\end{itemize}
 
-In his subsequent work, Short~\cite{Short2012TTCTTH} investigated the properties of TTC and proposed a modified version of the scheduler. The author compared the original and modified TTC with Fixed-Priority (FP) and EDF schedulers on a 60 MHz ARM7 processor.
 
-The two additional schedulers are described below:
-\begin{itemize}
-	\item \textbf{Modified TTC:} Ready tasks are grouped according to their activation times. Tasks with earlier activation times are executed first. Among tasks activated at the same time, the task with the earliest deadline is selected.
-	\item \textbf{FP:} Each task is assigned a fixed priority before the system starts. The scheduler selects the ready task with the highest priority.
-\end{itemize}
 
-The experimental results show that all four schedulers have comparable scheduling overhead when the number of tasks does not exceed 16. As the number of tasks increases, modified TTC demonstrates significantly lower scheduling overhead than the original TTC and performs similarly to EDF, while FP has the lowest overhead. In a separate computational study, the author found that modified TTC could successfully schedule approximately three times as many task sets as the original TTC. However, both versions of TTC were significantly outperformed by npEDF in terms of schedulability.
 
-The considered studies demonstrate that the choice of scheduler affects both the scheduling overhead and the ability of the system to meet task deadlines. However, the implementation of a scheduler may introduce additional requirements and limitations. Table~\ref{tab:related_works} summarizes the considered studies and includes the two schedulers evaluated in our work: Superloop and Chunked EDF.
-
-\begin{table*}[t]
-	\centering
-	\caption{Comparison of related studies on scheduling algorithms and our work.}
-	\label{tab:related_works}
-	\renewcommand{\arraystretch}{1.5}
-	\setlength{\tabcolsep}{4pt}
-	\begin{tabularx}{\textwidth}{
-			@{}
-			l
-			>{\raggedright\arraybackslash}p{1.5cm}
-			>{\raggedright\arraybackslash}p{2cm}
-			>{\raggedright\arraybackslash}p{1.8cm}
-			>{\raggedright\arraybackslash}X
-			>{\raggedright\arraybackslash}X
-			>{\raggedright\arraybackslash}X
-			@{}
-		}
-		\toprule
-		\textbf{Work} &
-		\textbf{Schedulers} &
-		\textbf{Evaluation method} &
-		\textbf{Metrics} &
-		\textbf{Main results} &
-		\textbf{Implementation requirements} &
-		\textbf{Limitations} \\
-		\midrule
-		
-		Short~\cite{Short2010NonPreemptiveEDF} &
-		TTC, npEDF &
-		ARM7-TDMI, 72 MHz &
-		Scheduling overhead &
-		npEDF has lower overhead than TTC for more than eight tasks. &
-		TTC: periodic timer and linear task iteration.
-		\newline
-		npEDF: programmable timer and deadline management. &
-		TTC: linear overhead growth.
-		\newline
-		npEDF: blocking by long-running tasks. \\
-		
-		\midrule
-		
-		Short~\cite{Short2012TTCTTH} &
-		TTC, mTTC, FP, EDF &
-		ARM7, 60 MHz; computational study &
-		Scheduling overhead, schedulability &
-		FP has the lowest overhead for large task sets.
-		mTTC improves schedulability but remains inferior to npEDF. &
-		mTTC: FIFO-of-Heaps and waiting queue.
-		\newline
-		Preemptive FP and EDF: context switching. &
-		TTC: tick overrun restriction.
-		\newline
-		mTTC: potentially high response jitter.
-		\newline
-		Preemptive FP and EDF: execution jitter. \\
-		
-		\midrule
-		
-		This work &
-		Superloop, Chunked EDF &
-		STM32F767, 96 MHz; sensor-based tasks &
-		Response time, deadline misses, skipped releases, scheduling overhead &
-		ToDo. &
-		Superloop: linear task iteration.
-		\newline
-		Chunked EDF: deadline management and task decomposition.
-		\newline
-		Requires CPU context switching between tasks. &
-		Superloop: blocking by long-running tasks.
-		\newline
-		Chunked EDF: manual task decomposition and additional scheduling decisions. \\
-		
-		\bottomrule
-	\end{tabularx}
-\end{table*}
 
 \subsection{Contribution}
 First, we compare Superloop and chunked EDF for periodic tasks with implicit deadlines on an STM32F767 microcontroller. Then, we evaluate the effects of task-set utilization on response time, deadline misses, skipped releases, and measured task-selection overhead. Finally, we investigate how maximum chunk duration affects these metrics for chunked EDF. Both scheduler implementations are publicly available.
