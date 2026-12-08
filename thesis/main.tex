@@ -17,6 +17,7 @@
 \usepackage{dirtree}
 \usepackage{listings}
 \usepackage{booktabs}
+\usepackage{forest}
 
 \lstdefinestyle{ieeec}{
 	language=C,
@@ -66,20 +67,73 @@ In these project we implement both schedulers, Superloop and EDF\footnote{More p
 % The performance evaluation of existing real-time schedulers is an open research problem for embedded systems. Thus, in Table~\ref{tab:related_works} we briefly overview related works.
 
 
-We first notice that there were several works aiming at sorting out various misconceptions about the classical EDF scheduler~(refs). In particular they demonstrated that the classical EDF and its modifications are underestimated from the performance perspective towards simpler cyclic-based schedulers, such as TTC (Time-Triggered Cooperative).
+% We first notice that there were several works aiming at sorting out various misconceptions about the classical EDF scheduler~(refs). In particular they demonstrated that the classical EDF and its modifications are underestimated from the performance perspective towards simpler cyclic-based schedulers, such as TTC (Time-Triggered Cooperative).
 
-Short~\cite{Short2010NonPreemptiveEDF} investigated why traditional cyclic schedulers are more popular than non-preemptive EDF (npEDF). This was despite theoretical results showing that npEDF is a viable choice for resource-constrained real-time embedded systems. The author suggested that this may be due to several misconceptions regarding the optimality, analysis complexity, robustness, timer rollover, and scheduling overhead of npEDF. 
-
-The author examined these misconceptions and showed that they were either unjustified or could be valid to all non-preemptive schedulers. Despite these findings and results... \todo{statistics about EDF usage}
-
-
-%\begin{itemize}
-%	\item \textbf{Optimality.} npEDF is considered a suboptimal scheduling algorithm. However, it is optimal among non-idling non-preemptive schedulers. For periodic tasks, a scheduler that uses inserted idle time cannot be efficiently implemented unless P = NP.
-%	\item \textbf{Feasibility test.} npEDF is considered difficult to analyze. However, the author presents an existing feasibility test that accounts for worst-case priority inversions.
-%	\item \textbf{Robustness.} A reduction in task execution times is believed to lead to deadline misses. However, if the task set satisfies the feasibility test, it remains feasible under reduced execution times.
-%	\item \textbf{Timer rollover.} Timer overflow may lead to incorrect deadline comparisons. However, this problem can be addressed using the Implicit Circular Timer Overflow Handler (ICTOH).
-%	\item \textbf{Scheduling overhead.} npEDF is believed to introduce higher scheduling overhead than traditional cyclic schedulers. However, the author demonstrates that npEDF can reduce both the number of scheduling events and the overhead per event compared to TTC.
-%\end{itemize}
+\begin{figure*}[t]
+	\centering
+	\resizebox{\textwidth}{!}{%
+		\begin{forest}
+			for tree={
+				font=\small,
+				align=center,
+				parent anchor=south,
+				child anchor=north,
+				l sep=9mm,
+				s sep=4mm,
+				inner sep=2pt,
+				edge={->, >=latex}
+			}
+			[{Real-Time Uniprocessor Scheduling}
+			[{Non-preemptive\\
+				\cite{Jeffay1991NonPreemptiveScheduling}}
+			[Static
+			[{TTC\\
+				\cite{Pont2001TimeTriggered}}]
+			[{Table-driven\\
+				\cite{XuParnas1993TimingConstraints}}]
+			[{NP-FP\\
+				\cite{Davis2010NonPreemptiveFixedPriority}}]
+			]
+			[Dynamic
+			[{npEDF\\
+				\cite{Short2010NonPreemptiveEDF}}]
+			]
+			]
+			[{Limited-preemptive\\
+				\cite{Buttazzo2013LimitedPreemptiveSurvey}}
+			[Static
+			[{LP-FP\\
+				\cite{Yao2011LimitedPreemptionFixedPriority}}]
+			]
+			[Dynamic
+			[{LP-EDF\\
+				\cite{Baruah2005LimitedPreemption,
+					BertognaBaruah2010LimitedPreemption,
+					WuBertogna2009LimitedPreemptions}},
+			draw,
+			dashed,
+			inner sep=5pt,
+			label={[font=\small]below:Research focus}
+			]
+			]
+			]
+			[Fully-preemptive\\
+				\cite{LiuLayland1973, Liu2000RealTimeSystems}
+			[Static
+			[{FP\\
+				\cite{Sha1994GeneralizedRateMonotonic}}]
+			]
+			[Dynamic
+			[{EDF\\
+				\cite{Buttazzo2005RateMonotonicVsEDF}}]
+			]
+			]
+			]
+		\end{forest}%
+	}
+	\caption{Classification of real-time uniprocessor scheduling algorithms and their representative works.}
+	\label{fig:scheduler_classification}
+\end{figure*}
 
 
 
